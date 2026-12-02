@@ -1,0 +1,18 @@
+{%- comment -%}
+  Resumo de um texto: usa "description" se existir; senão, o primeiro parágrafo
+  do corpo, pulando subtítulos e epígrafes inteiras em itálico.
+  Parâmetros: post, words
+{%- endcomment -%}
+{%- assign _palavras = include.words | default: 38 -%}
+{%- assign _r = include.post.description -%}
+{%- unless _r -%}
+  {%- assign _partes = include.post.content | split: "<p>" -%}
+  {%- for _x in _partes offset: 1 -%}
+    {%- assign _par = _x | split: "</p>" | first | strip -%}
+    {%- assign _ini = _par | slice: 0, 4 -%}
+    {%- assign _fim = _par | slice: -5, 5 -%}
+    {%- unless _ini == "<em>" and _fim == "</em>" -%}{%- assign _r = _par -%}{%- break -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- unless _r -%}{%- assign _r = include.post.excerpt -%}{%- endunless -%}
+{%- endunless -%}
+{{- _r | strip_html | strip_newlines | truncatewords: _palavras -}}

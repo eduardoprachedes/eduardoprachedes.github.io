@@ -1,0 +1,21 @@
+{%- comment -%} Destaques do Início. Parâmetro: lang {%- endcomment -%}
+{%- assign _posts = site.posts | where: "lang", include.lang -%}
+{%- if site.data.destaques and site.data.destaques.size > 0 %}
+<section class="destaques">
+  <h2 class="secao">{{ site.data.i18n[include.lang].featured }}</h2>
+  <ul class="destaques-grade">
+  {%- for r in site.data.destaques %}
+    {%- for p in _posts %}
+      {%- assign pref = p.ref | default: p.slug -%}
+      {%- if pref == r %}
+    <li class="destaque">
+      <a class="destaque-titulo" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      <p class="destaque-resumo">{% include resumo.html post=p words=26 %}</p>
+    </li>
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
